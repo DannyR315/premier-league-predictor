@@ -70,7 +70,7 @@ export default async function SeasonPredictionsPage({
         // Breaks out of the shared max-w-3xl page column so the row can use
         // the full viewport width instead of being squeezed into it.
         <div className="ml-[calc(50%-50vw)] w-screen px-6">
-          <div className="flex justify-center gap-4 overflow-x-auto pb-2">
+          <div className="flex justify-center gap-4 pb-2">
             {predictions.map((prediction) => {
               const answersBySeasonQuestionId = new Map(
                 prediction.answers.map((answer) => [
