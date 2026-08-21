@@ -83,7 +83,7 @@ export default async function SeasonPredictionsPage({
                 <Card
                   key={prediction.id}
                   className={cn(
-                    "w-80 shrink-0 overflow-visible ring-2",
+                    "w-44 shrink-0 overflow-visible ring-2",
                     userCardRingClass(prediction.userId),
                   )}
                 >

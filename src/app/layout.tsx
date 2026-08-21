@@ -30,7 +30,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-hidden">
         <SessionProvider>
           <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
         </SessionProvider>
