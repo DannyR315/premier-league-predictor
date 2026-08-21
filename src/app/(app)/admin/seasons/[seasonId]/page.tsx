@@ -9,6 +9,7 @@ import {
   updateSeasonSchedule,
   openSeason,
   lockPredictionsNow,
+  unlockPredictions,
   endSeason,
   deleteSeason,
   addSeasonQuestion,
@@ -122,15 +123,26 @@ export default async function SeasonDetailPage({
             </form>
           )}
           {effectiveStatus === "LOCKED" && (
-            <form action={endSeason.bind(null, season.id)}>
-              <ConfirmSubmitButton
-                type="submit"
-                variant="destructive"
-                confirmMessage="End this season? This marks it as finished for everyone browsing past seasons."
-              >
-                End season
-              </ConfirmSubmitButton>
-            </form>
+            <>
+              <form action={unlockPredictions.bind(null, season.id)}>
+                <ConfirmSubmitButton
+                  type="submit"
+                  variant="outline"
+                  confirmMessage="Reopen predictions for 24 hours? Useful if someone missed the deadline — lock it again manually once they're done, or it'll stay open for 24h."
+                >
+                  Unlock predictions
+                </ConfirmSubmitButton>
+              </form>
+              <form action={endSeason.bind(null, season.id)}>
+                <ConfirmSubmitButton
+                  type="submit"
+                  variant="destructive"
+                  confirmMessage="End this season? This marks it as finished for everyone browsing past seasons."
+                >
+                  End season
+                </ConfirmSubmitButton>
+              </form>
+            </>
           )}
           {season._count.predictions === 0 && (
             <form action={deleteSeason.bind(null, season.id)}>

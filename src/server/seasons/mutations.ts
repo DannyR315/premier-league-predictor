@@ -162,6 +162,43 @@ export async function lockPredictionsNow(seasonId: string) {
   revalidatePath(`/admin/seasons/${seasonId}`);
 }
 
+const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * For the "someone forgot to submit" case — pushes predictionsLockAt back
+ * into the future (making getEffectiveStatus report OPEN again) instead of
+ * a full reschedule, so it's a single confirm click. lockNotifiedAt is
+ * cleared so the "predictions have locked" announcement correctly fires
+ * again once it's re-locked — via lockPredictionsNow above, which already
+ * doubles as the "re-lock" action once someone's caught up.
+ */
+export async function unlockPredictions(seasonId: string) {
+  await requireAdmin();
+
+  const season = await prisma.season.findUniqueOrThrow({
+    where: { id: seasonId },
+  });
+
+  if (getEffectiveStatus(season) !== "LOCKED") {
+    throw new Error("Only a locked season can be unlocked.");
+  }
+
+  await prisma.season.update({
+    where: { id: seasonId },
+    data: {
+      predictionsLockAt: new Date(Date.now() + UNLOCK_DURATION_MS),
+      lockNotifiedAt: null,
+    },
+  });
+
+  const appUrl = process.env.APP_URL ?? "http://localhost:3000";
+  await notifyDiscord(
+    `🔓 **Predictions have been reopened for ${season.label}** — if you missed the deadline, get yours in now: ${appUrl}/seasons/${seasonId}/predict`,
+  );
+
+  revalidatePath(`/admin/seasons/${seasonId}`);
+}
+
 /**
  * There's no scheduled job watching for predictionsLockAt to pass, so this
  * gets called opportunistically from the predict/predictions pages instead —
