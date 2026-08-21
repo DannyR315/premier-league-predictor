@@ -191,11 +191,6 @@ export async function unlockPredictions(seasonId: string) {
     },
   });
 
-  const appUrl = process.env.APP_URL ?? "http://localhost:3000";
-  await notifyDiscord(
-    `🔓 **Predictions have been reopened for ${season.label}** — if you missed the deadline, get yours in now: ${appUrl}/seasons/${seasonId}/predict`,
-  );
-
   revalidatePath(`/admin/seasons/${seasonId}`);
 }
 

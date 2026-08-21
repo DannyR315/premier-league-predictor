@@ -67,7 +67,7 @@ export default async function SeasonPredictionsPage({
           Nobody submitted a prediction this season.
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="flex gap-4 overflow-x-auto pb-2">
           {predictions.map((prediction) => {
             const answersBySeasonQuestionId = new Map(
               prediction.answers.map((answer) => [
@@ -80,7 +80,7 @@ export default async function SeasonPredictionsPage({
               <Card
                 key={prediction.id}
                 className={cn(
-                  "overflow-visible ring-2",
+                  "w-80 shrink-0 overflow-visible ring-2",
                   userCardRingClass(prediction.userId),
                 )}
               >
