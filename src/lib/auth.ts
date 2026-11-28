@@ -18,7 +18,12 @@ const initialAdminDiscordIds = (process.env.INITIAL_ADMIN_DISCORD_IDS ?? "")
  */
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
-  providers: [Discord],
+  providers: [
+    // Discord now sends an `iss` param on the OAuth callback. Without an explicit
+    // issuer, Auth.js expects its "https://authjs.dev" placeholder and rejects the
+    // callback with "unexpected iss", surfacing as a generic Configuration error.
+    Discord({ issuer: "https://discord.com" }),
+  ],
   callbacks: {
     async signIn({ account, profile }) {
       if (!account || account.provider !== "discord" || !profile) return false;
